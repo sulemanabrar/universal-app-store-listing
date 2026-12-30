@@ -8,7 +8,10 @@ based on verified implementation and data flows.
 
 ## Investigation
 
-Inspect:
+Start with permissions and dependencies, then use targeted
+searches. Do not scan the whole project.
+
+Check for:
 
 - Application permissions.
 - Dependencies and SDKs.
@@ -37,13 +40,13 @@ Verify implementation and available provider documentation.
 
 ## Required Documents
 
-- Privacy policy Markdown.
-- Privacy policy HTML.
-- Privacy policy TXT.
-- Privacy analysis.
-- Missing information report.
-- Google Play Data Safety checklist.
-- Apple App Privacy checklist.
+Create only:
+
+- privacy_policy.txt
+- privacy_policy.html
+
+Give missing information and store privacy declarations
+in the chat reply, not in files.
 
 ## Jurisdiction
 

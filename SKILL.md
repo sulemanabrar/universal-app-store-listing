@@ -1,7 +1,7 @@
 
 ---
 name: universal-app-store-listing
-description: Analyze any mobile application and generate complete Android Google Play and iOS Apple App Store publishing packages, including ASO metadata, app icons, marketing graphics, genuine screenshots, privacy policies, privacy analysis, and platform disclosure checklists. Use when preparing, publishing, or optimizing an application for app stores.
+description: Analyze any mobile application and generate complete Android Google Play and iOS Apple App Store publishing packages, with only the essential files: app icons, feature graphic, genuine screenshots, store text, and a privacy policy (TXT and HTML). Use when preparing, publishing, or optimizing an application for app stores.
 disable-model-invocation: true
 ---
 
@@ -41,12 +41,12 @@ The skill must:
 6. Generate Android marketing assets.
 7. Generate iOS marketing assets.
 8. Write platform-specific store descriptions.
-9. Generate ASO keyword suggestions.
+9. Work ASO keywords into the store text.
 10. Analyze application permissions and data collection.
 11. Generate an application-specific privacy policy.
-12. Prepare privacy disclosure checklists.
+12. Summarize the required store privacy declarations.
 13. Validate all generated files.
-14. Produce a final publishing readiness report.
+14. Give a short final summary in chat.
 
 ## 3. NON-NEGOTIABLE RULES
 
@@ -64,6 +64,9 @@ The skill must:
 - Never publish files or deploy websites without explicit authorization.
 - Never submit anything to Google Play Console or App Store Connect.
 - Keep all generated deliverables inside store_listing/.
+- Create only the files listed in section 12. Do not create analysis, brand, checklist, validation, or report files; give those findings in the chat reply.
+- Create only what Google Play and the App Store require for submission. Create optional assets or fields only if the user asks.
+- Generate assets only for the platforms the project supports, or the one the user asked for.
 - Check existing output files before replacing anything.
 - Ask for approval before installing dependencies or using paid external services.
 
@@ -156,9 +159,7 @@ Distinguish between implemented, incomplete, planned, mocked, and documentation-
 
 Do not advertise features that are not genuinely implemented.
 
-Save the results in:
-
-store_listing/shared/app_analysis.md
+Use the results as working notes. Do not save them to a file.
 
 ## 5. BRAND IDENTITY ANALYSIS
 
@@ -179,7 +180,7 @@ Identify:
 - Iconography.
 - Visual design language.
 
-Create a brand reference containing:
+Determine, as working notes:
 
 - Color palette with HEX codes.
 - Typography system.
@@ -188,9 +189,7 @@ Create a brand reference containing:
 - Marketing design direction.
 - Screenshot composition guidance.
 
-Save:
-
-store_listing/shared/brand_analysis.md
+Do not save a brand file.
 
 Preserve existing branding wherever possible.
 
@@ -221,7 +220,7 @@ Prioritize:
 5. Unique differentiating functionality.
 6. Supporting screen.
 
-Generate between 2 and 8 screenshots when supported by the application and current platform requirements.
+Generate 2 screenshots per required device type by default, or the store's current minimum if that is higher. Generate more only if the user asks.
 
 ### Screenshot authenticity
 
@@ -247,7 +246,7 @@ You may add:
 
 Keep the application UI readable.
 
-Separate original screen captures from final marketing compositions.
+Keep original screen captures and working files in a temporary directory outside the project. Save only final images in store_listing/.
 
 If the application cannot be launched, use genuine existing screenshots where available and clearly report the limitation.
 
@@ -292,86 +291,27 @@ Requirements:
 
 ### 7.3 Screenshots
 
-Generate only supported screenshots.
-
-Filenames:
-
-- screenshot_01.png
-- screenshot_02.png
-- screenshot_03.png
-- screenshot_04.png
-- screenshot_05.png
-- screenshot_06.png
+Name the files screenshot_01.png, screenshot_02.png, and so on, following the count in section 6.
 
 Use genuine application UI.
 
 Follow current Play Console requirements for image sizes, aspect ratios, and device categories.
 
-### 7.4 Short description
+### 7.4 Store text
 
-Generate:
+Put all Google Play text in one file:
 
-short_description.txt
+listing.txt
 
-Requirements:
+Use a labelled section for each field, ready to copy into Play Console:
 
-- Maximum 80 characters.
-- Clear value proposition.
-- Relevant natural keywords.
-- Engaging language.
-- No keyword stuffing.
+- App name: maximum 30 characters.
+- Short description: maximum 80 characters, with a clear value proposition.
+- Full description: maximum 4,000 characters, covering purpose, core features, user benefits, how it works, and a call to action.
 
-### 7.5 Full description
+Work relevant search terms into the text naturally. No keyword stuffing, unsupported claims, or fabricated search volumes. Google Play has no keywords field, so do not create a keyword file.
 
-Generate:
-
-full_description.txt
-
-Requirements:
-
-- Maximum 4,000 characters.
-- Strong opening.
-- Application purpose.
-- Core features.
-- User benefits.
-- How the application works.
-- Target audience.
-- Relevant keywords.
-- Readable formatting.
-- Appropriate call to action.
-
-Avoid unsupported claims.
-
-### 7.6 ASO keywords
-
-Generate:
-
-aso_keywords.txt
-
-Include:
-
-- Primary keywords.
-- Secondary keywords.
-- Long-tail keywords.
-- Category-specific terms.
-- User-intent search terms.
-
-Explain why each keyword is relevant.
-
-Do not fabricate search volumes, competition scores, or ranking data.
-
-### 7.7 Screenshot headlines
-
-Generate:
-
-screenshot_headlines.txt
-
-For every screenshot include:
-
-- Screenshot number.
-- Actual feature shown.
-- Marketing headline.
-- Supporting subtitle.
+Screenshot headlines belong on the images, not in a separate file.
 
 ## 8. IOS — APPLE APP STORE
 
@@ -398,14 +338,7 @@ Requirements:
 
 Capture genuine application screens.
 
-Generate:
-
-- iphone_screenshot_01.png
-- iphone_screenshot_02.png
-- iphone_screenshot_03.png
-- iphone_screenshot_04.png
-- iphone_screenshot_05.png
-- iphone_screenshot_06.png
+Name the files iphone_screenshot_01.png, iphone_screenshot_02.png, and so on, following the count in section 6. Generate one display size, the one App Store Connect currently requires, not a set per device.
 
 Requirements:
 
@@ -419,64 +352,28 @@ Requirements:
 
 If iPad is supported, inspect the actual iPad experience.
 
-Generate:
-
-- ipad_screenshot_01.png
-- ipad_screenshot_02.png
-- Additional screenshots where useful.
+Name the files ipad_screenshot_01.png, ipad_screenshot_02.png, and so on. Skip this section if the app is iPhone-only.
 
 Never invent an iPad experience.
 
 If iPad support is unavailable or unverified, report it.
 
-### 8.4 App Store metadata
+### 8.4 Store text
 
-Generate:
+Put all App Store text in one file:
 
-app_name.txt
+listing.txt
 
-- Maximum 30 characters.
+Use a labelled section for each field, ready to copy into App Store Connect:
 
-subtitle.txt
+- App name: maximum 30 characters.
+- Description: maximum 4,000 characters, covering real functionality, user benefits, how it works, and a call to action.
+- Keywords: maximum 100 characters, comma-separated, without repeating words from the name.
+- Support URL: use the real one or a clearly marked placeholder.
 
-- Maximum 30 characters.
-- Communicate the primary value proposition.
+Subtitle (maximum 30 characters) and promotional text (maximum 170 characters) are optional. Add them only if the user asks.
 
-promotional_text.txt
-
-- Maximum 170 characters.
-- Highlight a meaningful benefit.
-- Do not advertise unavailable features.
-
-description.txt
-
-- Maximum 4,000 characters.
-- Strong introduction.
-- Actual application functionality.
-- User benefits.
-- How the application works.
-- Relevant keywords.
-- Appropriate call to action.
-
-keywords.txt
-
-- Maximum 100 characters.
-- Relevant search terms.
-- Avoid unnecessary repetition.
-- Follow Apple's current metadata policies.
-
-### 8.5 Screenshot headlines
-
-Generate:
-
-screenshot_headlines.txt
-
-For each screenshot include:
-
-- Screenshot number.
-- Feature shown.
-- Headline.
-- Supporting subtitle.
+Screenshot headlines belong on the images, not in a separate file.
 
 ## 9. CROSS-PLATFORM ASO STRATEGY
 
@@ -497,8 +394,6 @@ iOS strategy:
 
 - App Store search discovery.
 - App name.
-- Subtitle.
-- Promotional text.
 - Keywords.
 - High-quality device screenshots.
 
@@ -592,15 +487,14 @@ Use placeholders for missing information.
 
 ### 10.4 Generate privacy policy files
 
-Create:
+Create only these two files, shared by both platforms:
 
 store_listing/privacy/
 
-    privacy_policy.md
-    privacy_policy.html
     privacy_policy.txt
-    privacy_analysis.md
-    privacy_missing_information.md
+    privacy_policy.html
+
+Both must contain the same policy. Keep it simple and in plain language.
 
 ### 10.5 Privacy policy contents
 
@@ -648,7 +542,7 @@ Identify matters requiring qualified legal review.
 
 ### 10.7 Android privacy disclosures
 
-Prepare a Google Play privacy checklist covering:
+Summarize in the chat reply, not in a file, what the owner must declare in Google Play, covering:
 
 - Data Safety declarations.
 - Personal and sensitive data categories.
@@ -663,7 +557,7 @@ Identify differences between the actual implementation and intended Data Safety 
 
 ### 10.8 Apple privacy disclosures
 
-Prepare an Apple App Privacy checklist covering:
+Summarize in the chat reply, not in a file, what the owner must declare in App Store Connect, covering:
 
 - Data collected.
 - Data linked to users.
@@ -697,28 +591,9 @@ Requirements:
 
 Do not publish or host the HTML page without explicit authorization.
 
-### 10.10 Privacy reports
+### 10.10 Privacy findings
 
-Create privacy_analysis.md containing:
-
-- Verified data collection.
-- Application permissions.
-- Third-party SDKs.
-- Backend processing.
-- External data sharing.
-- Data retention evidence.
-- Account deletion implementation.
-- Potential privacy issues.
-- Unknown practices.
-
-Create privacy_missing_information.md containing:
-
-- Missing company details.
-- Unverified retention periods.
-- Unknown third-party practices.
-- Missing deletion procedures.
-- Owner confirmations required.
-- Legal review requirements.
+Do not create privacy report files. In the chat reply, list only what needs the owner's attention: missing company details, unverified data practices or retention periods, missing account deletion, and points needing legal review.
 
 ### 10.11 Privacy accuracy rules
 
@@ -779,52 +654,31 @@ Ask before installing dependencies or using paid services.
 
 ## 12. OUTPUT DIRECTORY
 
-Create:
+Create only these files:
 
 store_listing/
-
-    shared/
-        app_analysis.md
-        brand_analysis.md
-        aso_keywords.txt
 
     android/
         icon_512.png
         feature_graphic_1024x500.png
-        screenshot_01.png
-        screenshot_02.png
-        screenshot_headlines.txt
-        short_description.txt
-        full_description.txt
+        screenshot_01.png ...
+        listing.txt
 
     ios/
         app_icon_1024.png
-        iphone_screenshot_01.png
-        iphone_screenshot_02.png
-        ipad_screenshot_01.png
-        app_name.txt
-        subtitle.txt
-        promotional_text.txt
-        description.txt
-        keywords.txt
-        screenshot_headlines.txt
+        iphone_screenshot_01.png ...
+        ipad_screenshot_01.png ...   (only if iPad is supported)
+        listing.txt
 
     privacy/
-        privacy_policy.md
-        privacy_policy.html
         privacy_policy.txt
-        privacy_analysis.md
-        privacy_missing_information.md
+        privacy_policy.html
 
-    validation_report.md
+Omit the folder of any platform that is not supported or not requested.
 
-This structure is illustrative.
+Do not add other files or folders unless the user asks. Do not create empty image placeholders. Do not leave scripts, raw captures, or drafts in the project.
 
-Generate only relevant assets that were actually created.
-
-Do not create empty image placeholders.
-
-Do not overwrite previous work without preserving it.
+If a file already exists, ask before replacing it. Do not create numbered or backup copies.
 
 ## 13. VALIDATION
 
@@ -849,8 +703,7 @@ Verify:
 
 - Icon: exactly 1024 × 1024.
 - App name: maximum 30 characters.
-- Subtitle: maximum 30 characters.
-- Promotional text: maximum 170 characters.
+- Subtitle and promotional text, if requested: maximum 30 and 170 characters.
 - Description: maximum 4,000 characters.
 - Keywords: maximum 100 characters.
 - Screenshot dimensions.
@@ -887,78 +740,15 @@ Use actual image metadata and validation scripts.
 
 Consult current official platform specifications before declaring compliance.
 
-## 14. FINAL REPORT
+## 14. FINAL SUMMARY
 
-Create:
+Do not create a report file. End with a short chat summary containing:
 
-store_listing/validation_report.md
-
-Include:
-
-### Application Information
-
-- Application name.
-- Android package.
-- iOS bundle identifier.
-- Technology stack.
-- Category.
-- Target audience.
-
-### Brand Analysis
-
-- Primary colors.
-- Typography.
-- Logo source.
-- Design direction.
-
-### Android Deliverables
-
-- Generated files.
-- Dimensions.
-- Formats.
-- Store descriptions.
-- ASO keywords.
-- Validation results.
-
-### iOS Deliverables
-
-- Generated files.
-- Dimensions.
-- Formats.
-- App name.
-- Subtitle.
-- Promotional text.
-- Description.
-- Keywords.
-- Validation results.
-
-### Privacy Deliverables
-
-- Generated policy files.
-- Verified data practices.
-- Third-party integrations.
-- Data collection summary.
-- Account deletion findings.
-- Missing information.
-- Privacy disclosure checklist.
-- Legal review requirements.
-
-### Final Status
-
-Use:
-
-- PASS.
-- FAIL.
-- NOT GENERATED.
-- REQUIRES REVIEW.
-
-Clearly separate:
-
-- Ready for human review.
-- Requires owner confirmation.
-- Requires legal review.
-- Missing assets.
-- Requires technical work.
+- Files created, with image dimensions.
+- Validation result for each: PASS, FAIL, NOT GENERATED, or REQUIRES REVIEW.
+- Placeholders the owner must fill in.
+- Privacy declarations to make in each store, and points needing legal review.
+- Anything that could not be done, and why.
 
 Never guarantee App Store or Google Play approval.
 
@@ -1000,15 +790,15 @@ Generate platform-specific metadata and ASO content.
 
 PHASE 9 — PRIVACY DOCUMENTATION
 
-Generate privacy policies, HTML and platform disclosure checklists.
+Generate privacy_policy.txt and privacy_policy.html.
 
 PHASE 10 — VALIDATION
 
 Validate images, text, authenticity and privacy accuracy.
 
-PHASE 11 — FINAL REPORT
+PHASE 11 — FINAL SUMMARY
 
-Produce a detailed publishing readiness report.
+Give the short chat summary from section 14.
 
 Work independently using reasonable design decisions.
 

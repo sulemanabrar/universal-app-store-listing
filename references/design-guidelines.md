@@ -27,8 +27,10 @@ Then continue without waiting. Use this one direction for every image.
 - Screenshot: headline in the top 20%, device below it as the largest
   element. The device may run off the bottom edge if no key UI is lost.
 - Margins of at least 6% of the image width. Align everything to one grid.
-- Feature graphic: name or logo and one line of text on one side, a genuine
-  app screen or brand visual on the other. Keep key content away from the edges.
+- Banners (feature graphic, App Store header, search results): name or logo,
+  one line of text, and a brand visual or a cropped piece of genuine UI
+  without a device frame. Keep key content in the safe area given in SKILL.md;
+  let only background reach the edges, since stores crop them.
 - Leave generous empty space. Remove anything that does not help the message.
 
 ## 4. Typography

@@ -36,7 +36,9 @@ https://developer.apple.com/app-store/review/guidelines/
 
 https://developer.apple.com/help/app-store-connect/reference/app-information/
 
-https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/
+https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+
+https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
 
 https://developer.apple.com/app-store/app-privacy-details/
 

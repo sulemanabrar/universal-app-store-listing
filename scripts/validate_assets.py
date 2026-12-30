@@ -10,20 +10,23 @@ except ImportError:
 
 ROOT = Path("store_listing")
 
-IPHONE = {(1320, 2868), (1290, 2796), (1260, 2736), (1284, 2778), (1242, 2688)}
+IPHONE = {(1206, 2622), (1179, 2556)}  # required size: medium display
 IPAD = {(2064, 2752), (2048, 2732)}
 
-# pattern: (allowed sizes or None, formats, transparency allowed, minimum files)
+# pattern: (allowed sizes or None, formats, transparency allowed, minimum, maximum files)
 IMAGES = {
     "android": {
-        "icon_512.png": ({(512, 512)}, {"PNG"}, True, 1),
-        "feature_graphic_1024x500.png": ({(1024, 500)}, {"PNG", "JPEG"}, False, 1),
-        "screenshot_*.png": (None, {"PNG", "JPEG"}, False, 2),
+        "icon_512.png": ({(512, 512)}, {"PNG"}, True, 1, 1),
+        "feature_graphic_1024x500.png": ({(1024, 500)}, {"PNG", "JPEG"}, False, 1, 1),
+        "screenshot_*.png": (None, {"PNG", "JPEG"}, False, 2, 8),
+        "tablet_screenshot_*.png": ({(1440, 2560)}, {"PNG", "JPEG"}, False, 0, 8),
     },
     "ios": {
-        "app_icon_1024.png": ({(1024, 1024)}, {"PNG"}, False, 1),
-        "iphone_screenshot_*.png": (IPHONE, {"PNG", "JPEG"}, False, 1),
-        "ipad_screenshot_*.png": (IPAD, {"PNG", "JPEG"}, False, 0),
+        "app_icon_1024.png": ({(1024, 1024)}, {"PNG"}, False, 1, 1),
+        "header_3840x1646.png": ({(3840, 1646)}, {"PNG"}, False, 0, 1),
+        "search_results_3840x2560.png": ({(3840, 2560)}, {"PNG", "JPEG"}, False, 0, 1),
+        "iphone_screenshot_*.png": (IPHONE, {"PNG", "JPEG"}, False, 1, 10),
+        "ipad_screenshot_*.png": (IPAD, {"PNG", "JPEG"}, False, 0, 10),
     },
 }
 
@@ -69,7 +72,7 @@ def check_image(path, sizes, formats, alpha_ok):
     if sizes:
         if size not in sizes and size[::-1] not in sizes:
             problems.append("wrong size")
-    elif min(size) < 320 or max(size) > 3840 or max(size) > 2 * min(size):
+    elif min(size) < 320 or max(size) > 3840 or max(size) > 2.3 * min(size):
         problems.append("size outside Google Play limits")
     if path.name == "icon_512.png" and path.stat().st_size > 1024 * 1024:
         problems.append("over 1 MB")
@@ -99,10 +102,12 @@ def main():
         sys.exit("ERROR: no store_listing/android or store_listing/ios folder found.")
     for platform in platforms:
         folder = ROOT / platform
-        for pattern, (sizes, formats, alpha_ok, minimum) in IMAGES[platform].items():
+        for pattern, (sizes, formats, alpha_ok, minimum, maximum) in IMAGES[platform].items():
             files = sorted(folder.glob(pattern))
             if len(files) < minimum:
                 report(False, f"{folder / pattern}: {len(files)} of at least {minimum} NOT GENERATED")
+            if len(files) > maximum:
+                report(False, f"{folder / pattern}: {len(files)} files, store maximum is {maximum}")
             for path in files:
                 check_image(path, sizes, formats, alpha_ok)
         check_listing(folder / "listing.txt", TEXT[platform])

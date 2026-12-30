@@ -15,7 +15,8 @@ git clone https://github.com/sulemanabrar/universal-app-store-listing.git \
 
 ## Usage
 
-1. Take screenshots of your app's main screens on your own device.
+1. Take 6 to 8 screenshots of your app's main screens on your own device. If
+   your app supports tablets or iPad, take 4 to 8 on those devices too.
 2. Open Claude Code in your app's project folder.
 3. Run the skill and say where the screenshots are:
 
@@ -30,15 +31,16 @@ only when you type its command.
 
 ```text
 store_listing/
-  android/  icon_512.png, feature_graphic_1024x500.png, 2 screenshots, listing.txt
-  ios/      app_icon_1024.png, 2 iPhone screenshots, listing.txt
-            (plus 2 iPad screenshots if the app supports iPad)
+  android/  icon_512.png, feature_graphic_1024x500.png, 6-8 phone screenshots, listing.txt
+            (plus 4-8 tablet screenshots if the app supports tablets)
+  ios/      app_icon_1024.png, header_3840x1646.png, search_results_3840x2560.png,
+            6-8 iPhone screenshots, listing.txt
+            (plus 4-8 iPad screenshots if the app supports iPad)
   privacy/  privacy_policy.html, privacy_policy.txt
 ```
 
 `listing.txt` holds the store text, ready to copy into Play Console or App
-Store Connect. Ask for more screenshots, an iOS subtitle, or promotional text
-if you want them.
+Store Connect. Ask for an iOS subtitle or promotional text if you want them.
 
 ## How it works
 

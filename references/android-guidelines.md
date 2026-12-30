@@ -31,6 +31,8 @@ Review:
 
 Official references:
 
+https://support.google.com/googleplay/android-developer/answer/9866151
+
 https://support.google.com/googleplay/android-developer/answer/9859455
 
 https://support.google.com/googleplay/android-developer/answer/10787469
